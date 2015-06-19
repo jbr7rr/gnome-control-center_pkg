@@ -3,7 +3,7 @@
 
 pkgname=gnome-control-center
 pkgver=3.16.2
-pkgrel=1
+pkgrel=2
 pkgdesc="The Control Center for GNOME"
 license=(GPL)
 arch=(i686 x86_64)
@@ -11,7 +11,7 @@ depends=(accountsservice cups-pk-helper gnome-bluetooth gnome-desktop
          gnome-online-accounts gnome-settings-daemon gsettings-desktop-schemas gtk3
          libgtop libnm-gtk sound-theme-freedesktop upower libpwquality
          gnome-color-manager smbclient libmm-glib libgnomekbd grilo clutter-gtk libibus
-         cheese)
+         cheese libgudev)
 makedepends=(intltool docbook-xsl modemmanager)
 optdepends=('system-config-printer: Printer settings'
             'gnome-user-share: Bluetooth and WebDAV file sharing'
