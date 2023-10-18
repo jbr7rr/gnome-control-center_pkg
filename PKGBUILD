@@ -36,7 +36,6 @@ depends=(
   libcolord
   libcups
   libepoxy
-  libgnomekbd
   libgoa
   libgtop
   libgudev
