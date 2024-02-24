@@ -1,9 +1,9 @@
-# Maintainer: Fabian Bornschein <fabiscafe-at-mailbox-dot-org>
+# Maintainer: Fabian Bornschein <fabiscafe@archlinux.org>
 # Maintainer: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
 # Contributor: Jan de Groot <jgc@archlinux.org>
 
 pkgname=gnome-control-center
-pkgver=45.3
+pkgver=46beta2
 pkgrel=1
 pkgdesc="GNOME's main interface to configure various aspects of the desktop"
 url="https://gitlab.gnome.org/GNOME/gnome-control-center"
@@ -17,20 +17,23 @@ depends=(
   cups-pk-helper
   dconf
   fontconfig
-  gcr
+  gcc-libs
+  gcr-4
   gdk-pixbuf2
   glib2
+  glibc
   gnome-bluetooth-3.0
   gnome-color-manager
   gnome-desktop-4
   gnome-online-accounts
   gnome-settings-daemon
   gnutls
+  graphene
   gsettings-desktop-schemas
   gsound
-  gtk3
   gtk4
   hicolor-icon-theme
+  json-glib
   krb5
   libadwaita
   libcolord
@@ -47,6 +50,7 @@ depends=(
   libpulse
   libpwquality
   libsecret
+  libsoup3
   libwacom
   libx11
   libxi
@@ -89,26 +93,21 @@ optdepends=(
   'system-config-printer: printer settings'
 )
 groups=(gnome)
-_commit=4e107fa21250416812d64da8cf32946babb7728d  # tags/45.3^0
+_commit=9d5371fdd55d9548b13b268e2d6b792cc172fb2f  # tags/46.beta.2^0
 source=(
   "git+https://gitlab.gnome.org/GNOME/gnome-control-center.git#commit=$_commit"
   "git+https://gitlab.gnome.org/GNOME/libgnome-volume-control.git"
-  pixmaps-dir.diff
 )
 b2sums=('SKIP'
-        'SKIP'
-        'a133d524de9e8a2a27b61dd68b95238fa916c30d60e092f7ed3a371edb1e4ca233f46941d004dbfa2b8c13f464dab2e2729bb023ddd0e8c4d7e147b11e8e82ef')
+        'SKIP')
 
 pkgver() {
   cd $pkgname
-  git describe --tags | sed 's/[^-]*-g/r&/;s/-/+/g'
+  git describe --tags | sed -r 's/\.([a-z])/\1/;s/([a-z])\./\1/;s/[^-]*-g/r&/;s/-/+/g'
 }
 
 prepare() {
   cd $pkgname
-
-  # Install bare logos into pixmaps, not icons
-  git apply -3 ../pixmaps-dir.diff
 
   git submodule init subprojects/gvc
   git submodule set-url subprojects/gvc "$srcdir/libgnome-volume-control"
