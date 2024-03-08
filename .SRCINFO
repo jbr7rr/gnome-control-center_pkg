@@ -1,6 +1,6 @@
 pkgbase = gnome-control-center
 	pkgdesc = GNOME's main interface to configure various aspects of the desktop
-	pkgver = 46beta2
+	pkgver = 46rc
 	pkgrel = 1
 	url = https://gitlab.gnome.org/GNOME/gnome-control-center
 	arch = x86_64
@@ -76,7 +76,7 @@ pkgbase = gnome-control-center
 	optdepends = power-profiles-daemon: power profiles
 	optdepends = rygel: media sharing
 	optdepends = system-config-printer: printer settings
-	source = git+https://gitlab.gnome.org/GNOME/gnome-control-center.git#commit=9d5371fdd55d9548b13b268e2d6b792cc172fb2f
+	source = git+https://gitlab.gnome.org/GNOME/gnome-control-center.git#commit=f177229551ba7eda290e3c451da8d713c0bb49d0
 	source = git+https://gitlab.gnome.org/GNOME/libgnome-volume-control.git
 	b2sums = SKIP
 	b2sums = SKIP
