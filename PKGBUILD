@@ -3,7 +3,7 @@
 # Contributor: Jan de Groot <jgc@archlinux.org>
 
 pkgname=gnome-control-center
-pkgver=46rc+r84+ga95c902f9
+pkgver=46.0
 pkgrel=1
 pkgdesc="GNOME's main interface to configure various aspects of the desktop"
 url="https://gitlab.gnome.org/GNOME/gnome-control-center"
@@ -93,12 +93,12 @@ optdepends=(
   'system-config-printer: printer settings'
 )
 groups=(gnome)
-_commit=a95c902f979e1ed6c989d9b9884ceddbf9a155c8  # gnome-46
+_commit=9ac8f223cb8d25bb4b1307f2ebd99249447859c6  # tags/46.0^0
 source=(
   "git+https://gitlab.gnome.org/GNOME/gnome-control-center.git#commit=$_commit"
   "git+https://gitlab.gnome.org/GNOME/libgnome-volume-control.git"
 )
-b2sums=('a942e13d1e48c3cf474bea57318bf7dbe07f76ce7a1cccb03a709cd924733356de8061157f021181c55e6203255fffa8c287991f24f4b1bb629ba5e57e207787'
+b2sums=('7464110d373ae752fe74ea3dcf8f0df6e17668bc4b5c2d9b67bc707531c017de46d30b40f3151949c2fe8ba109388f3b9b565149d7a1dcdae2ca929a904d8e16'
         'SKIP')
 
 pkgver() {
