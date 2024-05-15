@@ -83,6 +83,7 @@ optdepends=(
   # Cannot be a depend because when gnome-shell checkdepends on
   # gnome-control-center depends on gnome-shell depends on libmutter-12.so, it
   # makes building gnome-shell against libmutter-13.so impossible
+  # https://gitlab.archlinux.org/archlinux/packaging/packages/gnome-control-center/-/issues/1
   'gnome-shell: multitasking panel'
 
   'gnome-user-share: WebDAV file sharing'
