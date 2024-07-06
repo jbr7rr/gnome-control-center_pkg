@@ -7,7 +7,7 @@ pkgname=(
   gnome-control-center
   gnome-keybindings
 )
-pkgver=46.3
+pkgver=47alpha
 pkgrel=1
 pkgdesc="GNOME's main interface to configure various aspects of the desktop"
 url="https://gitlab.gnome.org/GNOME/gnome-control-center"
@@ -74,7 +74,6 @@ makedepends=(
   glib2-devel
   meson
   modemmanager
-  python
 )
 checkdepends=(
   python-dbusmock
@@ -82,10 +81,10 @@ checkdepends=(
   xorg-server-xvfb
 )
 source=(
-  "git+https://gitlab.gnome.org/GNOME/gnome-control-center.git?signed#tag=$pkgver"
+  "git+https://gitlab.gnome.org/GNOME/gnome-control-center.git?signed#tag=${pkgver/[a-z]/.&}"
   "git+https://gitlab.gnome.org/GNOME/libgnome-volume-control.git"
 )
-b2sums=('1ab5373e96f0bd9ad11ca3644049d851f88fa5213eca875132e8af9ca4ba122b01ece2ac08b6fca3e6390207c1f60ba9df24789bb1088ae24e64829c6b595ffc'
+b2sums=('a4009832f0c4e076edf859d2a08d55547d5100c31560d271624dcd580f0ed5a5f15ab0bcef178122e106a7b2f52309f6f079a0020fdcea086c0400c78c845666'
         'SKIP')
 validpgpkeys=(
   9B60FE7947F0A3C58136817F2C2A218742E016BE # Felipe Borges (GNOME) <felipeborges@gnome.org>
