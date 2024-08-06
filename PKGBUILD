@@ -7,7 +7,7 @@ pkgname=(
   gnome-control-center
   gnome-keybindings
 )
-pkgver=47alpha
+pkgver=47beta
 pkgrel=1
 pkgdesc="GNOME's main interface to configure various aspects of the desktop"
 url="https://gitlab.gnome.org/GNOME/gnome-control-center"
@@ -84,7 +84,7 @@ source=(
   "git+https://gitlab.gnome.org/GNOME/gnome-control-center.git?signed#tag=${pkgver/[a-z]/.&}"
   "git+https://gitlab.gnome.org/GNOME/libgnome-volume-control.git"
 )
-b2sums=('a4009832f0c4e076edf859d2a08d55547d5100c31560d271624dcd580f0ed5a5f15ab0bcef178122e106a7b2f52309f6f079a0020fdcea086c0400c78c845666'
+b2sums=('3cd7a7425f971c83aae4978a370d6ddb2befee1a18df5db4b1a4503e297dcd098a89dc915fa9a681c9b004e8ef048e8227642583582c2196ae18736947267d3a'
         'SKIP')
 validpgpkeys=(
   9B60FE7947F0A3C58136817F2C2A218742E016BE # Felipe Borges (GNOME) <felipeborges@gnome.org>
