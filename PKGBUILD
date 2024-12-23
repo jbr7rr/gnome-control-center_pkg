@@ -36,6 +36,7 @@ depends=(
   graphene
   gsettings-desktop-schemas
   gsound
+  gst-plugins-good
   gtk4
   hicolor-icon-theme
   json-glib
