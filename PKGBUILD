@@ -7,7 +7,7 @@ pkgname=(
   gnome-control-center
   gnome-keybindings
 )
-pkgver=48beta
+pkgver=48rc
 pkgrel=1
 pkgdesc="GNOME's main interface to configure various aspects of the desktop"
 url="https://apps.gnome.org/Settings/"
@@ -68,6 +68,7 @@ depends=(
   tecla
   udisks2
   upower
+  wayland
 )
 makedepends=(
   docbook-xsl
@@ -84,8 +85,10 @@ checkdepends=(
 source=(
   "git+https://gitlab.gnome.org/GNOME/gnome-control-center.git?signed#tag=${pkgver/[a-z]/.&}"
   "git+https://gitlab.gnome.org/GNOME/libgnome-volume-control.git"
+  "git+https://gitlab.gnome.org/GNOME/libgxdp.git"
 )
-b2sums=('3f5940bbc6bbc9666dbd488b8c67d37b2363d55f677399fd557c1f90739958f3d9c645fbfc9302187c6eeda22fbbc36628c7765b5235af6c1b542948346fd3f6'
+b2sums=('1c39ae526e0d108888ca22a7d15245612bc0579b7c61a62af7b737a82cf0901033149795c0255974ef00e1abf871eb76f200be7ab6f10018c114e0ae53c84ffd'
+        'SKIP'
         'SKIP')
 validpgpkeys=(
   9B60FE7947F0A3C58136817F2C2A218742E016BE # Felipe Borges (GNOME) <felipeborges@gnome.org>
@@ -101,6 +104,9 @@ prepare() {
 
 
 build() {
+  # Inject libgxdp
+  export MESON_PACKAGE_CACHE_DIR="$srcdir"
+
   local meson_options=(
     -D documentation=true
     -D location-services=enabled
