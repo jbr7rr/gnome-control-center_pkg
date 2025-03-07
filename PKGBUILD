@@ -7,7 +7,7 @@ pkgname=(
   gnome-control-center
   gnome-keybindings
 )
-pkgver=48rc
+pkgver=48rc.1
 pkgrel=1
 pkgdesc="GNOME's main interface to configure various aspects of the desktop"
 url="https://apps.gnome.org/Settings/"
@@ -83,13 +83,14 @@ checkdepends=(
   xorg-server-xvfb
 )
 source=(
-  "git+https://gitlab.gnome.org/GNOME/gnome-control-center.git?signed#tag=${pkgver/[a-z]/.&}"
+#  "git+https://gitlab.gnome.org/GNOME/gnome-control-center.git?signed#tag=${pkgver/[a-z]/.&}"
+  "git+https://gitlab.gnome.org/GNOME/gnome-control-center.git#tag=${pkgver/[a-z]/.&}"
   "git+https://gitlab.gnome.org/GNOME/libgnome-volume-control.git"
-  "git+https://gitlab.gnome.org/GNOME/libgxdp.git"
+  "git+https://gitlab.gnome.org/GNOME/libgxdp.git#commit=e68375c7aced97705953b8e3b30af9f17991153b"
 )
-b2sums=('1c39ae526e0d108888ca22a7d15245612bc0579b7c61a62af7b737a82cf0901033149795c0255974ef00e1abf871eb76f200be7ab6f10018c114e0ae53c84ffd'
+b2sums=('577be1cd2f68e07b052215d3eee5bed9d8d489b26a9623870d9e8ecddf60b46d7bf29e31bcdf8a880d12a6bb948f63c40a6ff5fe85f7800c093bdb77263c76c2'
         'SKIP'
-        'SKIP')
+        '09bd02a627afffa49c11e4baec961878060d7710e852628c0e0d009d5bdc37eaa3cd1d5bbeea316f197197b9d88436ecf157ebaef41e01b66ad102e1f1c69fb2')
 validpgpkeys=(
   9B60FE7947F0A3C58136817F2C2A218742E016BE # Felipe Borges (GNOME) <felipeborges@gnome.org>
 )
