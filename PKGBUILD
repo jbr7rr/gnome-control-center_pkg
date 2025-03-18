@@ -7,7 +7,7 @@ pkgname=(
   gnome-control-center
   gnome-keybindings
 )
-pkgver=48rc.1
+pkgver=48.0
 pkgrel=1
 pkgdesc="GNOME's main interface to configure various aspects of the desktop"
 url="https://apps.gnome.org/Settings/"
@@ -83,12 +83,12 @@ checkdepends=(
   xorg-server-xvfb
 )
 source=(
-#  "git+https://gitlab.gnome.org/GNOME/gnome-control-center.git?signed#tag=${pkgver/[a-z]/.&}"
+  # GNOME Control Center tags use SSH signatures which makepkg doesn't understand
   "git+https://gitlab.gnome.org/GNOME/gnome-control-center.git#tag=${pkgver/[a-z]/.&}"
   "git+https://gitlab.gnome.org/GNOME/libgnome-volume-control.git"
   "git+https://gitlab.gnome.org/GNOME/libgxdp.git#commit=e68375c7aced97705953b8e3b30af9f17991153b"
 )
-b2sums=('577be1cd2f68e07b052215d3eee5bed9d8d489b26a9623870d9e8ecddf60b46d7bf29e31bcdf8a880d12a6bb948f63c40a6ff5fe85f7800c093bdb77263c76c2'
+b2sums=('47752f5a016cb60db862f704bd6e328f794927fcd78899bcb1a4aea0c4927826949246786eeca9e9367b8a5cc7531fe676a0550c05955233f278a35eafbd591e'
         'SKIP'
         '09bd02a627afffa49c11e4baec961878060d7710e852628c0e0d009d5bdc37eaa3cd1d5bbeea316f197197b9d88436ecf157ebaef41e01b66ad102e1f1c69fb2')
 validpgpkeys=(
@@ -105,14 +105,14 @@ prepare() {
 
 
 build() {
-  # Inject libgxdp
-  export MESON_PACKAGE_CACHE_DIR="$srcdir"
-
   local meson_options=(
     -D documentation=true
     -D location-services=enabled
     -D malcontent=true
   )
+
+  # Inject libgxdp
+  export MESON_PACKAGE_CACHE_DIR="$srcdir"
 
   arch-meson $pkgbase build "${meson_options[@]}"
   meson compile -C build
