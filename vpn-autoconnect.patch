@@ -1,0 +1,26 @@
+diff --git a/panels/network/connection-editor/ce-page-details.c b/panels/network/connection-editor/ce-page-details.c
+index 413af3104..8eeae9be6 100644
+--- a/panels/network/connection-editor/ce-page-details.c
++++ b/panels/network/connection-editor/ce-page-details.c
+@@ -485,15 +485,16 @@ connect_details_page (CEPageDetails *self)
+         }
+ 
+         /* Auto connect check */
+-        if (g_str_equal (type, NM_SETTING_VPN_SETTING_NAME) ||
+-            g_str_equal(type, NM_SETTING_WIREGUARD_SETTING_NAME)) {
+-                gtk_widget_set_visible (GTK_WIDGET (self->auto_connect_check), FALSE);
+-        } else {
++        /* JB Patch: Allow auto connect for VPN and WIREGUARD*/
++        // if (g_str_equal (type, NM_SETTING_VPN_SETTING_NAME) ||
++        //     g_str_equal(type, NM_SETTING_WIREGUARD_SETTING_NAME)) {
++        //         gtk_widget_set_visible (GTK_WIDGET (self->auto_connect_check), FALSE);
++        // } else {
+                 g_object_bind_property (sc, "autoconnect",
+                                         self->auto_connect_check, "active",
+                                         G_BINDING_BIDIRECTIONAL | G_BINDING_SYNC_CREATE);
+                 g_signal_connect_object (self->auto_connect_check, "toggled", G_CALLBACK (ce_page_changed), self, G_CONNECT_SWAPPED);
+-        }
++        // }
+ 
+         /* All users check */
+         gtk_check_button_set_active (GTK_CHECK_BUTTON (self->all_user_check),

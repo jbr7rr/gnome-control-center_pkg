@@ -4,7 +4,7 @@
 
 pkgbase=gnome-control-center
 pkgname=(
-  gnome-control-center
+  gnome-control-center-jb-patched
   gnome-keybindings
 )
 pkgver=48.4
@@ -101,6 +101,7 @@ prepare() {
   git submodule init subprojects/gvc
   git submodule set-url subprojects/gvc "$srcdir/libgnome-volume-control"
   git -c protocol.file.allow=always -c protocol.allow=never submodule update
+  git apply "$srcdir/../"*.patch
 }
 
 
@@ -133,7 +134,10 @@ _pick() {
   done
 }
 
-package_gnome-control-center() {
+package_gnome-control-center-jb-patched() {
+  provides=('gnome-control-center')
+  conflicts=('gnome-control-center')
+  replaces=('gnome-control-center')
   depends+=(gnome-keybindings)
   optdepends=(
     'fwupd: device security panel'
